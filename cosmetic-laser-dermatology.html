@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cosmetic Laser Dermatology · Natural Rejuvenation by San Diego's Leading Board-Certified Dermatologists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" />
+  <style>
+    /* ─── tokens — single brand color: logo teal #009F93, used throughout ───
+       Dominant color is the logo teal. No secondary/accent hues — contrast is
+       built only from teal-family relatives (deeper teal, brighter teal,
+       pale teal tints) plus white/ink for legibility. The legacy --navy and
+       --gold token NAMES are kept so the 60+ existing references resolve, but
+       every value now maps into the teal family. */
+    :root {
+      /* teal scale (the one brand color + its own relatives) */
+      --teal:        #009F93;   /* logo color — the dominant brand color */
+      --teal-bright: #0FBDAE;   /* lighter teal — hover / highlight pop */
+      --teal-deep:   #00665E;   /* deeper teal — layering on dark sections */
+      --teal-deeper: #0B3B37;   /* deepest teal — footer / trust bar */
+      --teal-tint:   #E7F4F2;   /* pale teal wash — soft backgrounds */
+      --teal-soft:   rgba(0,159,147,0.12); /* teal at low alpha — chips/marks */
+
+      /* legacy names remapped into the teal family (structural = teal) */
+      --navy:        #007E74;   /* primary structural teal (dark sections, text) */
+      --navy-deep:   #0B3B37;   /* deepest teal for layering */
+      --navy-soft:   #00897E;   /* hover / lifted teal */
+      /* legacy "gold" accent now = brighter teal pop (the one accent move) */
+      --gold:        #007E74;   /* on light backgrounds: deep teal reads as accent */
+      --gold-bright: #009F93;   /* logo teal */
+      --gold-soft:   rgba(0,159,147,0.12);
+      /* accent token used on DARK teal sections (must be light to contrast) */
+      --teal-on-dark: #8FE3DA;  /* pale teal — eyebrows/marks on teal sections */
+
+      --bg:      #FFFFFF;        /* crisp medical white */
+      --alabaster: #F4FAF9;     /* soft teal-tinted alabaster transition */
+      --surface: #FFFFFF;
+      --fg:      #0A2E2A;        /* deep teal-ink as primary text */
+      --muted:   #4f6360;        /* secondary text (teal-leaning gray) */
+      --muted-2: #82938f;
+      --border:  #dcebe8;        /* teal-tinted hairline */
+      --border-cool: #dcebe8;
+
+      --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Charter', Georgia, serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+      --fs-h1: clamp(40px, 5.6vw, 74px);
+      --fs-h2: clamp(30px, 3.6vw, 48px);
+      --fs-h3: 21px;
+      --fs-lead: 19px;
+      --fs-body: 17px;
+
+      --gap-xs: 8px; --gap-sm: 12px; --gap-md: 20px; --gap-lg: 32px;
+      --gap-xl: 56px; --gap-2xl: 96px;
+      --container: 1180px;
+      --gutter: 28px;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 18px 50px -24px rgba(13,35,64,0.45);
+      --shadow-card: 0 10px 34px -22px rgba(13,35,64,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: var(--font-body); font-size: var(--fs-body);
+      line-height: 1.6; text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+
+    /* ─── layout primitives ──────────────────────────────────────── */
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(56px, 8vw, 110px); }
+    .narrow { max-width: 760px; margin-inline: auto; }
+    .stack > * + * { margin-top: var(--gap-md); }
+    .row { display: flex; align-items: center; gap: var(--gap-md); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .alt { background: var(--alabaster); }
+    .dark { background: var(--navy); color: #eafaf8; }
+    .dark h1, .dark h2, .dark h3 { color: #fff; }
+    .dark .muted { color: #b9ded9; }
+    /* on dark teal sections, any teal accent must flip to pale teal to stay legible */
+    .dark .eyebrow,
+    .dark .testi-stars,
+    .dark .testi-author span,
+    .dark .role { color: var(--teal-on-dark); }
+    .dark .gold-rule { background: var(--teal-on-dark); }
+
+    /* ─── type ───────────────────────────────────────────────────── */
+    h1, .h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.01em; font-weight: 600; margin: 0; }
+    h2, .h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.005em; font-weight: 600; margin: 0; }
+    h3, .h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; margin: 0; }
+    .lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--muted); margin: 0; }
+    .dark .lead { color: #c4cfdc; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin: 0 0 18px;
+      font-weight: 600;
+    }
+    .muted { color: var(--muted); }
+    .body-copy p { margin: 0 0 1.1em; color: #2f3a4a; }
+    .dark .body-copy p { color: #c8d2de; }
+    .body-copy p:last-child { margin-bottom: 0; }
+    .body-copy strong { color: var(--navy); font-weight: 600; }
+    .dark .body-copy strong { color: #fff; }
+
+    .gold-rule { width: 56px; height: 2px; background: var(--gold); border: 0; margin: 0 0 26px; }
+    .gold-rule.center { margin-inline: auto; }
+
+    /* ─── chrome: nav ────────────────────────────────────────────── */
+    .topnav { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; gap: var(--gap-lg); }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+    /* logo sits in a crisp white tile so the teal-on-teal mark stays crisp on
+       the teal nav; fluid clamp() keeps it large but responsive on every device */
+    .brand-lockup img {
+      height: clamp(48px, 6vw, 68px); width: clamp(48px, 6vw, 68px);
+      border-radius: 12px; background: #fff; padding: 6px;
+      box-shadow: 0 4px 14px -8px rgba(0,0,0,0.35);
+    }
+    .brand-lockup .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-lockup .brand-name b { font-family: var(--font-display); font-size: clamp(17px, 1.8vw, 21px); font-weight: 600; color: #fff; letter-spacing: 0.01em; }
+    .brand-lockup .brand-name span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal-on-dark); margin-top: 3px; }
+    .topnav nav { display: flex; gap: 26px; }
+    .topnav nav a { font-size: 14px; color: #d6f2ee; letter-spacing: 0.01em; transition: color .15s; }
+    .topnav nav a:hover { color: var(--teal-on-dark); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-phone { color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .nav-phone:hover { color: var(--teal-on-dark); }
+    @media (max-width: 1040px) { .topnav nav { display: none; } }
+    @media (max-width: 640px) { .nav-phone { display: none; } }
+
+    /* ─── buttons ────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 15px 30px; border-radius: var(--radius); border: 1.5px solid transparent;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+      transition: transform .06s ease, background .18s ease, border-color .18s, color .18s, box-shadow .18s;
+      line-height: 1;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+      color: #fff; border-color: var(--teal);
+      box-shadow: 0 10px 28px -12px rgba(0,159,147,0.7);
+    }
+    .btn-primary:hover { background: var(--teal); box-shadow: 0 16px 34px -10px rgba(0,159,147,0.85); }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
+    .btn-outline-light:hover { border-color: var(--teal-on-dark); color: var(--teal-on-dark); }
+    .btn-outline-navy { background: transparent; color: var(--navy); border-color: rgba(13,35,64,0.3); }
+    .btn-outline-navy:hover { border-color: var(--navy); }
+    .btn-lg { padding: 18px 38px; font-size: 16px; }
+    .btn-full { width: 100%; }
+    .btn-arrow::after { content: '→'; transition: transform .15s; }
+    .btn-arrow:hover::after { transform: translateX(3px); }
+
+    .cta-block { text-align: center; }
+    .cta-sub { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+    .dark .cta-sub { color: #9fb0c4; }
+
+    /* ─── trust bar ──────────────────────────────────────────────── */
+    .trustbar { background: var(--navy-deep); color: #dfe6ef; }
+    .trustbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; padding-block: 20px; }
+    .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; }
+    .trust-item .stars { color: var(--teal-on-dark); letter-spacing: 1px; font-size: 14px; }
+    .trust-item b { color: #fff; font-weight: 600; }
+    .trust-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.15); }
+    @media (max-width: 760px) { .trust-sep { display: none; } }
+
+    /* ─── hero ───────────────────────────────────────────────────── */
+    .hero { background: linear-gradient(180deg, #fff 0%, var(--alabaster) 100%); padding-block: clamp(48px, 7vw, 88px); }
+    .hero-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(36px, 5vw, 72px); align-items: center; }
+    @media (max-width: 940px) { .hero-split { grid-template-columns: 1fr; } }
+    .hero h1 { margin-bottom: 22px; }
+    .hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+    .hero .lead { margin-bottom: 30px; max-width: 54ch; }
+    .hero-cta { display: flex; gap: var(--gap-sm); flex-wrap: wrap; }
+    .hero-credentials { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13.5px; color: var(--muted); }
+    .hero-credentials span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-credentials span::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+    .ba-figure { position: relative; }
+    .ba-figure img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+    .ba-badge {
+      position: absolute; bottom: 18px; left: 18px;
+      background: rgba(11,59,55,0.92); color: #fff; backdrop-filter: blur(6px);
+      padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(143,227,218,0.5);
+      max-width: 70%;
+    }
+    .ba-badge .pill-gold { color: var(--teal-on-dark); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .ba-badge p { margin: 5px 0 0; font-size: 13px; line-height: 1.4; }
+
+    /* ─── pills / badges ─────────────────────────────────────────── */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; background: var(--teal-soft); color: var(--teal-deep); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    .pill-dark { background: rgba(143,227,218,0.16); color: var(--teal-on-dark); }
+
+    /* ─── cards ──────────────────────────────────────────────────── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+    .card-soft { box-shadow: var(--shadow-card); border-color: var(--border-cool); }
+
+    /* ─── steps ──────────────────────────────────────────────────── */
+    .step { position: relative; }
+    .step-num { font-family: var(--font-display); font-size: 56px; line-height: 1; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+    .step h3 { margin-bottom: 12px; font-size: 22px; }
+    .step .note { margin-top: 16px; font-size: 13.5px; color: var(--muted-2); font-style: italic; }
+
+    /* ─── benefit list ───────────────────────────────────────────── */
+    .benefit { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+    .benefit-mark { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--teal-soft); color: var(--teal); font-size: 18px; }
+    .dark .benefit-mark { background: rgba(143,227,218,0.16); color: var(--teal-on-dark); }
+    .benefit h3 { font-size: 18px; margin-bottom: 7px; }
+    .benefit .benefit-tag { display: block; margin-top: 9px; font-size: 13.5px; color: var(--gold); font-weight: 600; }
+    .dark .benefit p { color: #c4cfdc; }
+
+    /* ─── physician grid ─────────────────────────────────────────── */
+    .doc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+    .doc-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+    .doc-body { padding: 22px 24px 26px; }
+    .doc-body h3 { font-size: 19px; }
+    .doc-body .role { color: var(--gold); font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+    .doc-body p { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; }
+    .doc-awards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .doc-awards .tag { font-size: 11px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+
+    /* ─── gallery filter ─────────────────────────────────────────── */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+    .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 13.5px; font-weight: 500; transition: all .15s; }
+    .filter-btn:hover { border-color: var(--gold); color: var(--navy); }
+    .filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+    @media (max-width: 760px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); transition: opacity .35s, transform .35s; }
+    .gallery-item.hide { display: none; }
+    .gallery-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .gallery-meta { padding: 20px 24px 24px; }
+    .gallery-meta .pill { margin-bottom: 12px; }
+    .gallery-meta h3 { font-size: 18px; }
+    .gallery-meta p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    .gallery-clinical { display: flex; gap: 18px; margin-top: 14px; font-size: 12.5px; color: var(--muted-2); font-family: var(--font-mono); }
+
+    /* ─── treatment cards (services) ─────────────────────────────── */
+    .treat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+    @media (max-width: 900px) { .treat-grid { grid-template-columns: 1fr; } }
+    .treat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .treat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .treat-card .treat-img { width: 100%; aspect-ratio: 16/11; object-fit: cover; }
+    .treat-card .treat-noimg { aspect-ratio: 16/11; background: linear-gradient(135deg, var(--navy), var(--navy-soft)); display: grid; place-items: center; }
+    .treat-card .treat-noimg svg { width: 46px; height: 46px; color: var(--gold); }
+    .treat-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+    .treat-body h3 { font-size: 19px; margin-bottom: 12px; }
+    .treat-body p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; flex: 1; }
+    .treat-link { color: var(--navy); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+    .treat-link::after { content: '→'; color: var(--gold); transition: transform .15s; }
+    .treat-card:hover .treat-link::after { transform: translateX(3px); }
+
+    /* ─── checklist (is this for me / not for you) ───────────────── */
+    .check-item { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 24px 0; border-top: 1px solid var(--border); }
+    .check-item:first-child { border-top: 0; }
+    .check-mark { width: 30px; height: 30px; flex: none; border-radius: 999px; display: grid; place-items: center; font-weight: 700; font-size: 15px; margin-top: 2px; }
+    .check-yes { background: var(--teal-soft); color: var(--teal-deep); }
+    .check-no { background: rgba(0,159,147,0.07); color: var(--navy); }
+    .dark .check-no { background: rgba(255,255,255,0.1); color: #fff; }
+    .check-item h3 { font-size: 18px; margin-bottom: 8px; }
+    .check-item p { margin: 0; color: var(--muted); font-size: 15px; }
+    .dark .check-item { border-color: rgba(255,255,255,0.12); }
+    .dark .check-item p { color: #c4cfdc; }
+
+    /* ─── testimonials ───────────────────────────────────────────── */
+    .testi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 34px 32px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; }
+    .testi-stars { color: var(--gold); letter-spacing: 2px; font-size: 16px; margin-bottom: 18px; }
+    .testi-quote { font-family: var(--font-display); font-size: 21px; line-height: 1.4; color: var(--navy); font-weight: 500; flex: 1; }
+    .testi-author { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .testi-author b { display: block; font-size: 15px; }
+    .testi-author span { font-size: 13px; color: var(--gold); font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+    /* ─── clinic banner ──────────────────────────────────────────── */
+    .clinic-banner { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft); }
+    .clinic-banner img { width: 100%; aspect-ratio: 21/9; object-fit: cover; }
+    @media (max-width: 700px) { .clinic-banner img { aspect-ratio: 4/3; } }
+    .clinic-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,59,55,0.88) 0%, rgba(11,59,55,0.48) 55%, transparent 100%); display: flex; align-items: center; }
+    .clinic-overlay .container { width: 100%; }
+    .clinic-overlay .inner { max-width: 480px; color: #fff; }
+    .clinic-overlay h3 { color: #fff; font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
+    .clinic-overlay p { color: #d6dfea; margin-top: 14px; }
+
+    /* ─── FAQ accordion ──────────────────────────────────────────── */
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 24px 44px 24px 0; font-size: 18px; font-weight: 600; color: var(--navy); position: relative; font-family: var(--font-body); }
+    .faq-q::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 400; color: var(--gold); transition: transform .25s; }
+    .faq-item.open .faq-q::after { transform: translateY(-50%) rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-a p { margin: 0 0 24px; color: var(--muted); font-size: 15.5px; line-height: 1.65; max-width: 70ch; }
+
+    /* ─── take10 spotlight ───────────────────────────────────────── */
+    .take10 { background: radial-gradient(120% 120% at 80% 0%, var(--navy-soft) 0%, var(--navy) 55%, var(--navy-deep) 100%); }
+    .take10-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(143,227,218,0.4); color: var(--teal-on-dark); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 26px; }
+
+    /* ─── secondary CTAs (inner circle / webinar) ────────────────── */
+    .dual-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 38px 34px; box-shadow: var(--shadow-card); }
+    .dual-card .pill { margin-bottom: 18px; }
+    .dual-card h3 { font-family: var(--font-display); font-size: 26px; margin-bottom: 14px; }
+    .dual-card p { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+
+    /* ─── final CTA ──────────────────────────────────────────────── */
+    .final-cta { background: var(--navy); text-align: center; }
+    .final-cta h2 { color: #fff; max-width: 18ch; margin-inline: auto; }
+    .final-cta .lead { color: #c4cfdc; max-width: 50ch; margin: 22px auto 34px; }
+
+    /* ─── footer ─────────────────────────────────────────────────── */
+    .pagefoot { background: var(--navy-deep); color: #aab7c8; padding-block: 60px 36px; }
+    .foot-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--gap-xl); padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    @media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; gap: var(--gap-lg); } }
+    .foot-brand img { height: clamp(64px, 7vw, 80px); width: clamp(64px, 7vw, 80px); border-radius: 14px; background: #fff; padding: 8px; margin-bottom: 18px; box-shadow: 0 6px 18px -10px rgba(0,0,0,0.5); }
+    .foot-brand p { font-size: 14px; max-width: 34ch; line-height: 1.6; }
+    .foot-col h4 { color: #fff; font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 16px; }
+    .foot-col a { display: block; font-size: 14px; margin-bottom: 11px; color: #aab7c8; transition: color .15s; }
+    .foot-col a:hover { color: var(--teal-on-dark); }
+    .foot-phone { color: #fff; font-weight: 600; font-size: 17px; }
+    .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 28px; font-size: 12.5px; color: #7e8da0; }
+
+    /* ─── sticky mobile CTA bar ──────────────────────────────────── */
+    .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--navy); border-top: 1px solid rgba(143,227,218,0.4); display: none; gap: 10px; padding: 12px 16px; box-shadow: 0 -8px 24px -12px rgba(0,0,0,0.5); }
+    .sticky-cta .btn { flex: 1; }
+    .sticky-cta .sticky-phone { flex: none; width: 52px; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,0.3); border-radius: var(--radius); color: #fff; }
+    @media (max-width: 760px) { .sticky-cta { display: flex; } body { padding-bottom: 76px; } }
+
+    /* ─── fade-in motion (subtle only) ───────────────────────────── */
+    /* Content is visible by default. Only when JS confirms it can run the
+       observer does it add .js-anim to <html>, which arms the hidden state.
+       This guarantees the page is never blank if the observer can't fire. */
+    .js-anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js-anim .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js-anim .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────────── -->
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Cosmetic Laser Dermatology home">
+        <img src="mptba9j2-logo-_1_.png" alt="Cosmetic Laser Dermatology logo" />
+        <span class="brand-name">
+          <b>Cosmetic Laser Dermatology</b>
+          <span>San Diego · La Jolla</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#proof">Before &amp; After</a>
+        <a href="#take10">Take10</a>
+        <a href="#about">Physicians</a>
+        <a href="#treatments">Treatments</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:8586571002" class="nav-phone">(858) 657-1002</a>
+        <a href="#consult" class="btn btn-primary">Schedule My Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <span id="top"></span>
+
+  <!-- ─── HERO ────────────────────────────────────────────────── -->
+  <section class="section hero" data-od-id="hero">
+    <div class="container hero-split">
+      <div class="reveal">
+        <p class="eyebrow">San Diego · La Jolla — Board-Certified Cosmetic Dermatology</p>
+        <h1>Look 5–10 Years Younger — Without Surgery, Without Looking <em>"Done."</em></h1>
+        <p class="lead">At Cosmetic Laser Dermatology, your journey begins with a one-on-one consultation with a board-certified expert who studies your skin, listens to your goals, and designs a completely customized treatment plan — so you get the results you've imagined, with the precision and safety only physician-led care can deliver.</p>
+        <div class="hero-cta">
+          <a href="#consult" class="btn btn-primary btn-lg">Schedule My Expert Consultation</a>
+          <a href="#proof" class="btn btn-outline-navy btn-lg btn-arrow">See the Results</a>
+        </div>
+        <div class="hero-credentials">
+          <span>Nine board-certified dermatologists</span>
+          <span>60+ advanced devices</span>
+          <span>Voted #1 in San Diego &amp; the U.S.</span>
+        </div>
+      </div>
+      <figure class="ba-figure reveal" style="margin:0;">
+        <img src="mpsf0dnn-ba-03.png" alt="Before and after: natural reduction of dynamic facial wrinkles and crow's feet in a patient aged 50–55" />
+        <figcaption class="ba-badge">
+          <span class="pill-gold">Actual Patient · Non-Surgical</span>
+          <p>Natural softening of dynamic wrinkles &amp; crow's feet — physician-designed plan.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─── TRUST BAR ───────────────────────────────────────────── -->
+  <div class="trustbar" data-od-id="trustbar">
+    <div class="container trustbar-inner">
+      <div class="trust-item"><span class="stars">★★★★★</span> <b>4.8/5</b> · 358 Verified Reviews</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><b>#1</b> Cosmetic Dermatologists — San Diego &amp; U.S.</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><b>2026</b> Castle Connolly Top Doctors</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><b>Best of San Diego 2025</b> — Readers' Poll</div>
+    </div>
+  </div>
+
+  <!-- ─── OPENING HOOK ────────────────────────────────────────── -->
+  <section class="section" data-od-id="hook">
+    <div class="container narrow reveal body-copy" style="font-size:19px; line-height:1.7;">
+      <hr class="gold-rule" />
+      <p style="font-family:var(--font-display); font-size:26px; line-height:1.4; color:var(--navy);">There's a moment most people recognize immediately.</p>
+      <p>You're at a dinner, a conference, or scrolling through photos from last weekend — and you stop. Not because you look bad, exactly. But because the person looking back at you doesn't quite match the person you feel like inside.</p>
+      <p>You feel sharp. Energetic. At the top of your game. The mirror — or the camera — isn't quite keeping up.</p>
+      <p>You've thought about doing something. But then you've seen what happens when someone does too much, or goes to the wrong place. The frozen forehead. The overfilled cheeks. The look that says "I've had work done" before they've said a word. And that — that fear — has kept you waiting.</p>
+      <p><strong>Here's what most people don't know: that fear is completely valid. And it's also completely solvable.</strong></p>
+      <p>The difference between a result that looks natural and one that doesn't isn't luck. It's whether the person designing your treatment plan is a board-certified physician who understands facial anatomy, skin science, and the precise interplay of light, volume, texture, and structure — or whether they're following a menu.</p>
+      <p style="font-family:var(--font-display); font-size:24px; line-height:1.45; color:var(--navy);">At Cosmetic Laser Dermatology, there is no menu. There is only your face. Your goals. And a team of nine board-certified dermatologists who have dedicated their careers to the science of natural-looking rejuvenation.</p>
+      <p>This is not another med spa. This is what happens when the country's leading cosmetic dermatologists, 60+ advanced devices, and 80+ treatment options are brought together around one goal: to help you look exactly like you — just a remarkable, confident, refreshed version of you.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 1: THE PROBLEM ──────────────────────────────── -->
+  <section class="section alt" data-od-id="problem">
+    <div class="container narrow reveal">
+      <p class="eyebrow">The Problem</p>
+      <h2>Why Most Cosmetic Treatments Disappoint — And What's Actually Missing</h2>
+      <div class="body-copy" style="margin-top:32px;">
+        <p>If you've ever sat in a med spa consultation and felt like the person across from you was already reaching for a syringe before they'd truly listened to you…</p>
+        <p>If you've ever left a treatment wishing the result looked more natural — or frustrated that six months later, you're back to where you started…</p>
+        <p>If you've researched laser treatments or injectables online and felt more overwhelmed, not less, because there are so many options and no one is clearly explaining which one is right for your specific face, your skin tone, your concerns…</p>
+        <p><strong>You're not alone. And you're not overreacting.</strong></p>
+        <p>The reality of the cosmetic dermatology market is this: most providers operate with limited technology and limited training. Many med spas offer two or three devices and a rotating staff of injectors with varying levels of expertise. Almost none have the breadth, the credentials, or the clinical depth to look at your face as a whole — and design a treatment strategy that addresses what you actually need.</p>
+        <p>Patients spend money on treatments that help a little, but miss the mark. They chase single-issue solutions — a filler here, a laser there — without a cohesive plan. They accept "good enough" because they don't know what excellent looks like.</p>
+        <p>The gap isn't between "looking your age" and "looking obviously worked on." There's a third option — the one we've spent decades refining — and it's called a <strong>customized, physician-designed rejuvenation plan.</strong></p>
+      </div>
+      <div class="cta-block" style="text-align:left; margin-top:40px;">
+        <a href="#consult" class="btn btn-primary btn-lg">Get My Personalized Rejuvenation Plan</a>
+        <p class="cta-sub">Designed by a board-certified dermatologist. Just for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2: THE SOLUTION ─────────────────────────────── -->
+  <section class="section" data-od-id="solution">
+    <div class="container narrow reveal">
+      <p class="eyebrow">The Solution</p>
+      <h2>The Difference a Board-Certified Physician Makes — From Your Very First Appointment</h2>
+      <div class="body-copy" style="margin-top:32px;">
+        <p>When you schedule a consultation at Cosmetic Laser Dermatology, you're not booking a sales appointment.</p>
+        <p>You're sitting down with one of San Diego's leading board-certified cosmetic dermatologists — a physician who has spent years, often decades, studying skin at a cellular level. Who has published research. Who has been recognized by Castle Connolly, Newsweek, San Diego Magazine, and national peer organizations. Who treats cosmetic dermatology not as a service menu, but as a clinical science.</p>
+      </div>
+      <div class="card card-soft" style="margin-top:32px; background:var(--alabaster);">
+        <p style="margin:0 0 18px; font-weight:600; color:var(--navy);">In that consultation, your physician will:</p>
+        <ul style="margin:0; padding:0; list-style:none; display:grid; gap:14px;">
+          <li class="benefit"><span class="benefit-mark">✦</span><span>Study your skin, facial structure, and specific areas of concern with clinical precision</span></li>
+          <li class="benefit"><span class="benefit-mark">✦</span><span>Listen — genuinely listen — to how you feel, what you want, and what you're worried about</span></li>
+          <li class="benefit"><span class="benefit-mark">✦</span><span>Explain, in plain language, what is actually happening to your skin and why</span></li>
+          <li class="benefit"><span class="benefit-mark">✦</span><span>Design a personalized plan using the right combination of our 60+ devices and 80+ treatment options — not to sell you more, but to give you the result you're actually seeking</span></li>
+          <li class="benefit"><span class="benefit-mark">✦</span><span>Set honest, transparent expectations about timelines, recovery, and outcomes — and tell you what you need, and what you don't</span></li>
+        </ul>
+      </div>
+      <div class="body-copy" style="margin-top:32px;">
+        <p>We've built a national reputation not just by delivering exceptional results, but by being the practice that tells patients the truth. If a treatment won't serve your goals, we'll say so. If you can achieve your outcome with less intervention than you expected, we'll tell you.</p>
+        <p><strong>This is what physician-led care actually looks like. And it's why our before-and-after gallery is unlike anything else you'll find in Southern California.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3: STEPS TO SUCCESS ─────────────────────────── -->
+  <section class="section alt" data-od-id="steps">
+    <div class="container">
+      <div class="narrow reveal" style="text-align:center; margin-bottom:56px;">
+        <p class="eyebrow" style="text-align:center;">Your Path Forward</p>
+        <h2>Your Path to Natural, Visible Rejuvenation — In Three Clear Steps</h2>
+        <p class="lead" style="margin:18px auto 0; max-width:60ch;">We've guided thousands of patients through the journey from concern to confidence. Here's how it works.</p>
+      </div>
+      <div class="grid-3">
+        <div class="step card card-soft reveal">
+          <div class="step-num">01</div>
+          <h3>Your Expert Consultation</h3>
+          <p class="muted">Everything begins with a one-on-one consultation with a board-certified cosmetic dermatologist. This is not a brief intake — it's a genuine clinical evaluation. You'll discuss what's been bothering you, what you've tried, and what you're hoping for. Your physician assesses your skin with clinical expertise and answers every question honestly. You'll leave with clarity — not confusion.</p>
+          <p class="note">Consultation fee $150–$300, fully credited toward your first treatment.</p>
+        </div>
+        <div class="step card card-soft reveal">
+          <div class="step-num">02</div>
+          <h3>Your Personalized Treatment Plan</h3>
+          <p class="muted">Based on your consultation, your physician designs a customized 360-degree treatment strategy — one that may incorporate injectables, advanced laser technologies, skin tightening, resurfacing, or proprietary protocols like Take10. It accounts for your skin tone, your anatomy, your aesthetic preferences, and your lifestyle. Nothing generic. Everything specific to you.</p>
+        </div>
+        <div class="step card card-soft reveal">
+          <div class="step-num">03</div>
+          <h3>Your Transformation — &amp; What Comes After</h3>
+          <p class="muted">Treatment at CLDerm is not a single appointment and a goodbye. It's the beginning of a long-term physician relationship — follow-up care, progress documentation, and ongoing guidance, with access to maintenance protocols and our exclusive Inner Circle program. Because the goal isn't just to look remarkable today. It's to look naturally, confidently yourself for years to come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: SOCIAL PROOF + GALLERY ───────────────────── -->
+  <section class="section" id="proof" data-od-id="testimonials">
+    <div class="container">
+      <div class="narrow reveal" style="text-align:center; margin-bottom:56px;">
+        <p class="eyebrow" style="text-align:center;">In Their Own Words</p>
+        <h2>What Our Patients Say</h2>
+      </div>
+      <div class="grid-3" style="margin-bottom:40px;">
+        <figure class="testi-card reveal" style="margin:0;">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote class="testi-quote" style="margin:0;">"I'd been thinking about this for years but was genuinely terrified of looking overdone. My consultation changed everything — she looked at my face like it was a work of art she wanted to preserve, not a problem to fix. Three months later, people keep telling me I look amazing, but no one knows why."</blockquote>
+          <figcaption class="testi-author"><b>Patient · San Diego</b><span>Facial Rejuvenation</span></figcaption>
+        </figure>
+        <figure class="testi-card reveal" style="margin:0;">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote class="testi-quote" style="margin:0;">"I researched cosmetic dermatologists for months and kept coming back to CLDerm because of the before-and-after photos and the credentials. I drove from Orange County for my consultation and have been back three times. The results are worth every mile."</blockquote>
+          <figcaption class="testi-author"><b>Patient · Orange County</b><span>Laser Resurfacing + Injectables</span></figcaption>
+        </figure>
+        <figure class="testi-card reveal" style="margin:0;">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote class="testi-quote" style="margin:0;">"I had tried two other clinics before coming here. Within twenty minutes of my consultation, the doctor had explained exactly what was happening with my skin and exactly what could be done about it. That level of knowledge is genuinely different."</blockquote>
+          <figcaption class="testi-author"><b>Patient · La Jolla</b><span>Combination Treatment Plan</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Before & After Gallery -->
+    <div class="container" style="margin-top:48px;">
+      <div class="narrow reveal" style="text-align:center; margin-bottom:36px;">
+        <hr class="gold-rule center" />
+        <h2 style="font-size:clamp(26px,3.2vw,40px);">No Other Practice Can Match Our Before-and-After Results. All Without Surgery.</h2>
+      </div>
+      <div class="filter-row reveal" role="tablist" aria-label="Filter before and after results">
+        <button class="filter-btn active" data-filter="all">All Results</button>
+        <button class="filter-btn" data-filter="facial">Facial Aging / Injectables</button>
+        <button class="filter-btn" data-filter="body">Acne Scarring &amp; Body</button>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal" data-cat="facial" style="margin:0;">
+          <img src="mpsf0dl7-ba-02.png" alt="Before and after: refreshed, symmetrical facial rejuvenation result" />
+          <figcaption class="gallery-meta">
+            <span class="pill">Facial Aging / Injectables</span>
+            <h3>Refreshed, Symmetrical Facial Rejuvenation</h3>
+            <p>A natural lift in volume and tone that preserves the patient's own expressions — no frozen look, no overcorrection.</p>
+            <div class="gallery-clinical"><span>Non-surgical</span><span>Physician-designed plan</span></div>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-cat="body" style="margin:0;">
+          <img src="mpsf0dj4-ba-01.png" alt="Before and after: acne scar treatment showcase on a male patient's back" />
+          <figcaption class="gallery-meta">
+            <span class="pill">Acne Scarring &amp; Body</span>
+            <h3>Advanced Acne-Scar Resurfacing</h3>
+            <p>Combination device protocols producing visible, meaningful improvement in scar texture — even after other treatments had failed.</p>
+            <div class="gallery-clinical"><span>Combination protocol</span><span>Progressive results</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="cta-block reveal" style="margin-top:44px;">
+        <a href="#consult" class="btn btn-primary btn-lg">See What's Possible for My Skin — Book My Consultation</a>
+        <p class="cta-sub">Physician-led. Personalized. No-pressure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5: WHAT'S INCLUDED ──────────────────────────── -->
+  <section class="section alt" data-od-id="included">
+    <div class="container">
+      <div class="narrow reveal" style="margin-bottom:52px;">
+        <p class="eyebrow">What You Receive</p>
+        <h2>What You Receive at Cosmetic Laser Dermatology — From Your First Consultation Forward</h2>
+        <p class="lead" style="margin-top:18px;">When you schedule your consultation at CLDerm, you're accessing a level of physician expertise, technology, and personalized care that simply doesn't exist anywhere else in San Diego.</p>
+      </div>
+      <div class="grid-2" style="gap:36px 56px;">
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>A One-on-One Consultation with a Board-Certified Dermatologist</h3><p class="muted">Not a nurse practitioner. Not a medical assistant. A board-certified dermatologist with specialized cosmetic training — listening to you, evaluating your skin clinically, and designing your plan personally.</p><span class="benefit-tag">You receive a medical opinion, not a sales pitch.</span></div></div>
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>A Customized 360-Degree Treatment Plan</h3><p class="muted">Access to 60+ advanced devices and 80+ procedure options means your physician can address your specific concerns — not a generic protocol that works "well enough" for most people.</p><span class="benefit-tag">Your plan is as unique as you are.</span></div></div>
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>Proprietary Protocols Unavailable Anywhere Else in San Diego</h3><p class="muted">Including our signature Take10 treatment — a non-surgical, physician-designed combination protocol that can take up to 10 years off your appearance in a single treatment experience.</p><span class="benefit-tag">Exclusive methodologies, refined over decades.</span></div></div>
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>Nine Board-Certified Dermatologists with National Recognition</h3><p class="muted">Recognized by Castle Connolly, Newsweek, San Diego Magazine, and national organizations. They are not just injectors — they are leaders in cosmetic dermatology research and clinical advancement.</p><span class="benefit-tag">The highest standard in the field.</span></div></div>
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>Ongoing Physician Relationship &amp; Long-Term Support</h3><p class="muted">Your relationship doesn't end at your first appointment. You receive follow-up care, progress tracking, treatment reminders, and access to the Inner Circle Referral Program.</p><span class="benefit-tag">Your results don't fade because your care doesn't stop.</span></div></div>
+        <div class="benefit reveal"><span class="benefit-mark">✦</span><div><h3>Complete Transparency, Safety Protocols &amp; Follow-Up Care</h3><p class="muted">Every treatment is performed or directly supervised by a board-certified physician with established safety protocols and a conservative, anatomy-first approach.</p><span class="benefit-tag">Your physician is accountable, accessible, and committed.</span></div></div>
+      </div>
+      <div class="card card-soft reveal" style="margin-top:44px; border-color:var(--gold); border-width:1.5px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+        <div style="flex:1; min-width:260px;">
+          <h3 style="font-family:var(--font-display); font-size:24px;">Your Consultation Fee Credited to Treatment</h3>
+          <p class="muted" style="margin:10px 0 0;">Your consultation investment ($150–$300) is fully credited toward your first treatment — so there's no financial downside to finding out whether CLDerm is right for you. Your consultation pays for itself.</p>
+        </div>
+        <a href="#consult" class="btn btn-primary btn-lg">Schedule My Expert Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 6: TAKE10 SPOTLIGHT ─────────────────────────── -->
+  <section class="section dark take10" id="take10" data-od-id="take10">
+    <div class="container narrow reveal" style="text-align:center;">
+      <div class="take10-badge">★ Proprietary Protocol</div>
+      <h2>Introducing Take10 — Our Proprietary Non-Surgical Rejuvenation Protocol</h2>
+      <div class="body-copy" style="margin-top:30px; text-align:left;">
+        <p style="font-family:var(--font-display); font-size:24px; line-height:1.45; color:#fff;">What if you could take 10 years off your face — without surgery, without a lengthy recovery, and without anyone being able to pinpoint exactly what changed?</p>
+        <p>Take10 is our signature proprietary treatment protocol, designed and refined exclusively by the physicians at Cosmetic Laser Dermatology. Unlike a single-device treatment or a standard injection appointment, Take10 is a comprehensive, multi-dimensional approach to facial rejuvenation that works with your unique anatomy to address volume, texture, tone, laxity, and contour — simultaneously, precisely, and naturally.</p>
+        <p>This is not available at any other practice. It cannot be replicated with a single laser or a standard filler approach. It exists because our team has spent decades understanding exactly how facial aging works — and exactly how to reverse it with a level of sophistication that only 60+ devices, 80+ procedure options, and nine board-certified physicians can provide.</p>
+        <p><strong>Take10 is not for everyone. Which is exactly why it begins with a consultation.</strong> Your physician will evaluate your skin, your anatomy, and your goals — and determine whether Take10 is the right approach for your rejuvenation journey.</p>
+      </div>
+      <div class="cta-block" style="margin-top:38px;">
+        <a href="#consult" class="btn btn-primary btn-lg">Learn More About Take10 — Request Your Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 7: ABOUT + PHYSICIAN GRID ───────────────────── -->
+  <section class="section" id="about" data-od-id="about">
+    <div class="container narrow reveal">
+      <p class="eyebrow">Who We Are</p>
+      <h2>Who We Are — And Why It Matters to You</h2>
+      <div class="body-copy" style="margin-top:32px;">
+        <p>Cosmetic Laser Dermatology was founded on a belief that was radical at the time and remains our defining principle today: that patients deserve physician-level expertise for every cosmetic decision they make.</p>
+        <p>Not a technician. Not a sales team in lab coats. A real, board-certified dermatologist who can look at your skin, understand what's actually happening at a cellular and structural level, and design a treatment plan that delivers exceptional results safely, consistently, and naturally.</p>
+        <p>Over the decades, that commitment has earned us recognition we're proud of — #1 Cosmetic Dermatologists in San Diego and the United States, recognition from Castle Connolly, Newsweek, San Diego Magazine, and every major local publication — but it's the recognition we receive in our consultation rooms that matters most to us.</p>
+        <p>We are <strong>nine board-certified dermatologists, 60+ advanced devices, 80+ procedure options, and more than three decades of clinical refinement</strong> — all focused on one thing: helping you look like the best, most natural version of yourself.</p>
+        <p>We know this decision isn't small. We know you've thought about it for a while. We know you have questions, concerns, and standards. So do we. And that's exactly why we're the right practice for you.</p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:56px;">
+      <div class="grid-2" style="max-width:820px; margin-inline:auto;">
+        <article class="doc-card reveal">
+          <img src="mpsf0dr7-ba-05.png" alt="Female board-certified dermatologist in a white lab coat" />
+          <div class="doc-body">
+            <h3>Board-Certified Dermatologist</h3>
+            <div class="role">Cosmetic &amp; Laser Medicine</div>
+            <p>Specialized training in facial anatomy, injectables, and advanced laser resurfacing — committed to an anatomy-first philosophy of natural-looking results.</p>
+            <div class="doc-awards"><span class="tag">Castle Connolly Top Doctor</span><span class="tag">Published Research</span></div>
+          </div>
+        </article>
+        <article class="doc-card reveal">
+          <img src="mpsf0dpl-ba-04.png" alt="Male board-certified dermatologist and surgeon in gray scrubs" />
+          <div class="doc-body">
+            <h3>Board-Certified Dermatologist</h3>
+            <div class="role">Cosmetic Surgery &amp; Body Contouring</div>
+            <p>Decades of clinical refinement in combination protocols, skin tightening, and body contouring — leading the practice's standard for safety and precision.</p>
+            <div class="doc-awards"><span class="tag">Newsweek Recognized</span><span class="tag">Top Doctor Designation</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="meta reveal" style="text-align:center; margin-top:28px; color:var(--muted); font-family:var(--font-mono); font-size:13px; letter-spacing:0.04em;">A team of nine board-certified physicians — each recognized by Castle Connolly &amp; national peer organizations.</p>
+    </div>
+
+    <!-- Clinic vibe banner -->
+    <div class="container" style="margin-top:56px;">
+      <div class="clinic-banner reveal">
+        <img src="mpsf0dem-clinic-01.png" alt="Luxury clinic lobby with an indoor waterfall fountain" />
+        <div class="clinic-overlay">
+          <div class="container">
+            <div class="inner">
+              <p class="pill pill-dark" style="margin-bottom:16px;">The CLDerm Environment</p>
+              <h3>An Elite, Soothing, High-End Medical Spa Space</h3>
+              <p>From the moment you arrive, every detail is designed for comfort, calm, and the confidence that you're in the most capable hands in San Diego.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 8: IS THIS FOR ME? ──────────────────────────── -->
+  <section class="section alt" data-od-id="for-me">
+    <div class="container narrow reveal">
+      <p class="eyebrow">Is This For You?</p>
+      <h2>Is a Consultation at CLDerm Right for You?</h2>
+      <p class="lead" style="margin:18px 0 36px;">You may be in exactly the right place if any of the following sounds familiar:</p>
+      <div>
+        <div class="check-item"><span class="check-mark check-yes">✓</span><div><h3>You look in the mirror and see someone older than you feel — and you're ready to close that gap.</h3><p>You're not looking for a dramatic transformation. You want to look like yourself again — just fresher, more rested, more vibrant.</p></div></div>
+        <div class="check-item"><span class="check-mark check-yes">✓</span><div><h3>You've tried treatments elsewhere and felt like something was missing.</h3><p>Maybe the results were minimal. Maybe the provider seemed to follow a template rather than look at your face. You've been wondering if better is actually possible.</p></div></div>
+        <div class="check-item"><span class="check-mark check-yes">✓</span><div><h3>You're concerned about wrinkles, volume loss, laxity, or sun damage — but you want a real plan.</h3><p>You understand that your face is complex. You want a physician who treats it that way — not a one-size-fits-all solution.</p></div></div>
+        <div class="check-item"><span class="check-mark check-yes">✓</span><div><h3>You've avoided treatment because you're afraid of looking overdone or obvious.</h3><p>This fear is one of the most common things we hear. Our physicians are trained — and philosophically committed — to results that enhance without altering. That improve without announcing.</p></div></div>
+        <div class="check-item"><span class="check-mark check-yes">✓</span><div><h3>You want to invest in your appearance with complete confidence you're in the most qualified hands.</h3><p>This is not an impulse purchase. You're looking for a physician you can trust long-term — a practice with a national reputation and results you've studied and found genuinely impressive.</p></div></div>
+      </div>
+      <p style="margin-top:32px; font-family:var(--font-display); font-size:22px; line-height:1.4; color:var(--navy);">If you recognized yourself in even two of those statements, your consultation with CLDerm could be one of the most valuable appointments you make this year.</p>
+      <div class="cta-block" style="text-align:left; margin-top:28px;">
+        <a href="#consult" class="btn btn-primary btn-lg">Get My Personalized Rejuvenation Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 9: NOT FOR YOU IF ───────────────────────────── -->
+  <section class="section dark" data-od-id="not-for-you">
+    <div class="container narrow reveal">
+      <p class="eyebrow">Honest Positioning</p>
+      <h2>Who CLDerm Is Not the Right Fit For</h2>
+      <p class="lead" style="margin:18px 0 36px;">We believe in complete transparency — which means we're honest about who we serve best, and who might be better served elsewhere. CLDerm is not the right practice for you if:</p>
+      <div>
+        <div class="check-item"><span class="check-mark check-no">✗</span><div><h3>You're looking for the lowest price available.</h3><p>We are a premium physician-led practice. Our pricing reflects board-certified consultations, 60+ advanced devices, and a standard of care that cannot be replicated at a discount. If price is your primary criterion, there are lower-cost options in San Diego.</p></div></div>
+        <div class="check-item"><span class="check-mark check-no">✗</span><div><h3>You want a procedure performed immediately, without a personalized evaluation.</h3><p>We don't offer walk-in injections or "get it done today" consultations that skip clinical assessment. Every treatment plan begins with a physician evaluation — this protects your safety, your results, and your investment.</p></div></div>
+        <div class="check-item"><span class="check-mark check-no">✗</span><div><h3>You're expecting dramatic surgical results from non-surgical treatments.</h3><p>We are extraordinarily good at what we do — but honest about what non-surgical treatment can and cannot achieve. If your goals require a surgical approach, we'll tell you, and often recommend excellent surgical colleagues.</p></div></div>
+        <div class="check-item"><span class="check-mark check-no">✗</span><div><h3>You're not open to a longer-term treatment relationship or follow-up care.</h3><p>The best aesthetic outcomes are sustained through ongoing care, maintenance protocols, and a physician relationship built over time. If you're looking for a one-time fix with no follow-up, you may find our model more involved than you're seeking.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 10: TREATMENT SPOTLIGHT ─────────────────────── -->
+  <section class="section" id="treatments" data-od-id="treatments">
+    <div class="container">
+      <div class="narrow reveal" style="text-align:center; margin-bottom:52px;">
+        <p class="eyebrow" style="text-align:center;">Advanced Treatments</p>
+        <h2>Advanced Treatments, Expertly Delivered</h2>
+      </div>
+      <div class="treat-grid">
+        <article class="treat-card reveal">
+          <img class="treat-img" src="mpsf0dg0-service-01.png" alt="Close-up of a patient receiving a targeted cosmetic injection with anatomical precision" />
+          <div class="treat-body">
+            <h3>Facial Rejuvenation &amp; Injectables</h3>
+            <p>Botox, Dysport, and dermal fillers administered with anatomical precision by board-certified physicians. Natural-looking volume restoration, wrinkle reduction, and expression preservation — no frozen looks, no guesswork.</p>
+            <a href="#consult" class="treat-link">Learn About Facial Injectables</a>
+          </div>
+        </article>
+        <article class="treat-card reveal">
+          <img class="treat-img" src="mpsf0dhi-service-02.png" alt="Patient wearing protective goggles during an advanced, sterile laser therapy session" />
+          <div class="treat-body">
+            <h3>Laser Resurfacing</h3>
+            <p>Advanced laser treatments that resurface, renew, and restore — addressing wrinkles, sun damage, texture irregularities, acne scars, and overall skin quality. From no-downtime options to comprehensive resurfacing.</p>
+            <a href="#consult" class="treat-link">Explore Laser Resurfacing Options</a>
+          </div>
+        </article>
+        <article class="treat-card reveal">
+          <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div>
+          <div class="treat-body">
+            <h3>Take10 — Proprietary Full-Face Rejuvenation</h3>
+            <p>Our signature non-surgical combination protocol that addresses facial aging comprehensively — volume, tone, texture, laxity, and contour — in a single treatment experience designed exclusively by our physician team.</p>
+            <a href="#take10" class="treat-link">Discover the Take10 Protocol</a>
+          </div>
+        </article>
+        <article class="treat-card reveal">
+          <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></div>
+          <div class="treat-body">
+            <h3>Skin Tightening &amp; Ultherapy</h3>
+            <p>Non-surgical lifting and tightening technologies — including Ultherapy — that stimulate collagen production and address skin laxity on the face, neck, and body. Real structural improvement without surgery.</p>
+            <a href="#consult" class="treat-link">Explore Skin Tightening</a>
+          </div>
+        </article>
+        <article class="treat-card reveal">
+          <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7-8-3-8-7z"/><path d="M9 12h6"/></svg></div>
+          <div class="treat-body">
+            <h3>Body Contouring &amp; CoolSculpting</h3>
+            <p>Physician-supervised, clinically proven body contouring technologies that reduce stubborn fat and reshape the body without surgery. Personalized to your anatomy, your lifestyle, and your goals.</p>
+            <a href="#consult" class="treat-link">Learn About Body Contouring</a>
+          </div>
+        </article>
+        <article class="treat-card reveal">
+          <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+          <div class="treat-body">
+            <h3>Acne Scarring &amp; Specialized Laser Treatments</h3>
+            <p>Our physicians have treated thousands of patients with complex acne scarring using combination device protocols that produce visible, meaningful improvements — even after other treatments have failed.</p>
+            <a href="#consult" class="treat-link">Explore Advanced Scar Treatments</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 11: FAQ ─────────────────────────────────────── -->
+  <section class="section alt" id="faq" data-od-id="faq">
+    <div class="container narrow reveal">
+      <p class="eyebrow">Your Questions, Answered Honestly</p>
+      <h2>Your Questions, Answered Honestly</h2>
+      <div class="faq-list" style="margin-top:36px;">
+        <div class="faq-item">
+          <button class="faq-q">Will I look natural, or will people be able to tell I've had something done?</button>
+          <div class="faq-a"><p>The fear of looking "done" is the most common thing we hear from new patients. Our entire approach is built around an "anatomy-first" philosophy: understanding your facial structure, proportions, and natural expressions, then designing a treatment that enhances what's there without altering what makes you you. Our before-and-after gallery is the best answer we can give you — look at real patients whose concerns match yours and evaluate the results yourself.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is this safe? What happens if something doesn't go exactly as planned?</button>
+          <div class="faq-a"><p>All treatments at CLDerm are performed or directly supervised by board-certified dermatologists — not technicians, not rotating staff. Our physicians have established protocols for managing any post-treatment concerns, and you have direct access to your physician — not just a call center — for follow-up questions and care. We will explain every protocol, every potential side effect, and every contingency plan during your consultation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How is this different from other cosmetic clinics or med spas in San Diego?</button>
+          <div class="faq-a"><p>The difference is physician leadership, technology breadth, and clinical depth. Most clinics offer 2–5 devices and non-physician practitioners. We have 60+ devices, 80+ procedure options, and nine board-certified dermatologists who design and oversee every treatment plan. We have also developed proprietary protocols — like Take10 — that don't exist anywhere else.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How much does treatment typically cost?</button>
+          <div class="faq-a"><p>Treatment costs vary significantly depending on your specific concerns and the complexity of your plan. Our consultation is $150–$300, fully credited toward your first treatment. During your consultation, your physician will provide transparent pricing for every recommended treatment before you make any decision. There is never pressure to proceed. We also offer financing options to support your investment planning.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do I have to live in San Diego to be a patient?</button>
+          <div class="faq-a"><p>Many of our patients travel from Orange County, Los Angeles, and beyond specifically because of our physicians' reputations and the unique capabilities of our practice. If you're considering traveling for care, we're happy to discuss scheduling that supports your travel plans and maximizes what you can accomplish during your visit.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long before I see results?</button>
+          <div class="faq-a"><p>This varies by treatment. Some patients see immediate improvement from injectables. Laser resurfacing and skin tightening typically produce progressive improvement over weeks to months as the skin's natural renewal processes respond. Your physician will provide a detailed, honest timeline during your consultation — not a "best case" estimate, but a realistic picture of what to expect and when.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What is the Take10 treatment, and is it right for me?</button>
+          <div class="faq-a"><p>Take10 is our proprietary, physician-designed combination treatment protocol that addresses multiple dimensions of facial aging — volume, texture, tone, laxity, and contour — in a coordinated treatment experience. It's not right for every patient, which is exactly why it begins with a thorough physician consultation. If Take10 is appropriate for your goals and anatomy, your physician will explain why and what to expect. If another approach serves you better, that's what we'll recommend.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What if I'm not ready to commit to anything at my consultation?</button>
+          <div class="faq-a"><p>Completely fine. Your consultation is a conversation, not a commitment. Many patients use their first appointment to understand their options, get honest expert input, and leave with clarity before making any decision. There is no pressure at any stage. The best outcome of your consultation is simply that you leave knowing exactly what's possible — and whether CLDerm is right for you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 12: INNER CIRCLE + WEBINARS ─────────────────── -->
+  <section class="section" data-od-id="secondary">
+    <div class="container">
+      <div class="narrow reveal" style="text-align:center; margin-bottom:48px;">
+        <p class="eyebrow" style="text-align:center;">Stay Connected</p>
+        <h2>Two More Ways to Connect with Our Physician Team</h2>
+      </div>
+      <div class="grid-2">
+        <div class="dual-card reveal">
+          <span class="pill">Referral Program</span>
+          <h3>The Inner Circle Referral Program</h3>
+          <p>Our Inner Circle program rewards patients who share the CLDerm experience with people they care about. When you refer a friend, both of you receive $100 off Botox or Dysport — a recognition of the trust you've placed in our care and the value of the relationships that sustain our practice.</p>
+          <a href="#consult" class="btn btn-outline-navy btn-arrow">Learn About the Inner Circle Program</a>
+        </div>
+        <div class="dual-card reveal">
+          <span class="pill">Physician Webinars</span>
+          <h3>Educational Webinars with Our Physicians</h3>
+          <p>Our physicians regularly host educational webinars on topics including no-downtime skin tightening, regenerative treatment stacking, combination laser protocols, and more — giving you direct access to expert guidance. These are not sales presentations. They are genuine clinical education from the practitioners who perform this work daily.</p>
+          <a href="#consult" class="btn btn-outline-navy btn-arrow">Register for Our Next Physician Webinar — Limited Seats</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FINAL CTA ───────────────────────────────────────────── -->
+  <section class="section final-cta" id="consult" data-od-id="final-cta">
+    <div class="container reveal cta-block">
+      <p class="eyebrow" style="color:var(--teal-on-dark);">Reserve Your Consultation</p>
+      <h2>Are You Ready to Look Like the Best Version of Yourself?</h2>
+      <p class="lead">Your consultation is a conversation, not a commitment — and your fee is fully credited toward your first treatment. Leave with a clear, personalized roadmap designed by San Diego's most credentialed cosmetic dermatologists.</p>
+      <div class="hero-cta" style="justify-content:center;">
+        <a href="tel:8586571002" class="btn btn-primary btn-lg">Yes — Reserve My Consultation Now</a>
+        <a href="tel:8586571002" class="btn btn-outline-light btn-lg">Call (858) 657-1002</a>
+      </div>
+      <p class="cta-sub" style="color:#9fb0c4; margin-top:18px;">Consultation openings are limited — our board-certified physicians see a limited number of new patients each month. Your consultation fee ($150–$300) is fully credited toward your first treatment.</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ──────────────────────────────────────────────── -->
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <img src="mptba9j2-logo-_1_.png" alt="Cosmetic Laser Dermatology logo" />
+          <p>San Diego &amp; La Jolla's most recognized cosmetic dermatology practice. Nine board-certified physicians. 60+ advanced devices. One standard: natural-looking results that speak for themselves.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="#proof">Before &amp; After</a>
+          <a href="#take10">Take10 Protocol</a>
+          <a href="#about">Our Physicians</a>
+          <a href="#treatments">Treatments</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>Schedule</h4>
+          <a href="tel:8586571002" class="foot-phone">(858) 657-1002</a>
+          <a href="#consult" style="margin-top:14px;">Schedule My Consultation</a>
+          <p style="font-size:13px; margin-top:14px; color:#7e8da0;">Serving San Diego, La Jolla, Orange County &amp; Los Angeles.</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© Cosmetic Laser Dermatology 2026. All rights reserved.</span>
+        <span>Recognized by Castle Connolly · Newsweek · San Diego Magazine · RealSelf</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── STICKY MOBILE CTA ───────────────────────────────────── -->
+  <div class="sticky-cta">
+    <a href="#consult" class="btn btn-primary">Reserve My Consultation</a>
+    <a href="tel:8586571002" class="sticky-phone" aria-label="Call (858) 657-1002">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.4.54 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .54 3.4 1 1 0 0 1-.24 1z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    // ── Gallery filter ──────────────────────────────────────────
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          const match = f === 'all' || item.dataset.cat === f;
+          item.classList.toggle('hide', !match);
+        });
+      });
+    });
+
+    // ── FAQ accordion ───────────────────────────────────────────
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const q = item.querySelector('.faq-q');
+      const a = item.querySelector('.faq-a');
+      q.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(o => {
+          if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+        });
+        item.classList.toggle('open', !isOpen);
+        a.style.maxHeight = isOpen ? null : a.scrollHeight + 'px';
+      });
+    });
+
+    // ── Subtle fade-in on scroll (progressive enhancement) ──────
+    // Arm the hidden state ONLY now that JS is confirmed running. If the
+    // observer is unsupported or errors, everything stays visible.
+    (function () {
+      var nodes = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || !nodes.length) return;
+      try {
+        document.documentElement.classList.add('js-anim');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+        nodes.forEach(function (el) { io.observe(el); });
+        // Safety net: if for any reason nothing has revealed shortly after
+        // load (e.g. preview iframe without scroll), reveal everything.
+        setTimeout(function () {
+          if (!document.querySelector('.reveal.in')) {
+            document.documentElement.classList.remove('js-anim');
+          }
+        }, 1200);
+      } catch (err) {
+        document.documentElement.classList.remove('js-anim');
+      }
+    })();
+  </script>
+</body>
+</html>
