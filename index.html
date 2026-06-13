@@ -73,7 +73,9 @@
     }
     img, svg { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     p { text-wrap: pretty; }
     h1, h2, h3, h4 { text-wrap: balance; }
 
@@ -151,17 +153,18 @@
       transition: transform .06s ease, background .18s ease, border-color .18s, color .18s, box-shadow .18s;
       line-height: 1;
     }
-    .btn:active { transform: translateY(1px); }
+    .btn:active { transform: translateY(2px); }
+    .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     .btn-primary {
       background: linear-gradient(135deg, var(--teal-bright), var(--teal));
       color: #fff; border-color: var(--teal);
       box-shadow: 0 10px 28px -12px rgba(0,159,147,0.7);
     }
-    .btn-primary:hover { background: var(--teal); box-shadow: 0 16px 34px -10px rgba(0,159,147,0.85); }
+    .btn-primary:hover { background: var(--teal); box-shadow: 0 16px 34px -10px rgba(0,159,147,0.85); transform: translateY(-2px); }
     .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
-    .btn-outline-light:hover { border-color: var(--teal-on-dark); color: var(--teal-on-dark); }
+    .btn-outline-light:hover { border-color: var(--teal-on-dark); color: var(--teal-on-dark); transform: translateY(-1px); }
     .btn-outline-navy { background: transparent; color: var(--navy); border-color: rgba(13,35,64,0.3); }
-    .btn-outline-navy:hover { border-color: var(--navy); }
+    .btn-outline-navy:hover { border-color: var(--navy); transform: translateY(-1px); }
     .btn-lg { padding: 18px 38px; font-size: 16px; }
     .btn-full { width: 100%; }
     .btn-arrow::after { content: '→'; transition: transform .15s; }
@@ -173,12 +176,12 @@
 
     /* ─── trust bar ──────────────────────────────────────────────── */
     .trustbar { background: var(--navy-deep); color: #dfe6ef; }
-    .trustbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; padding-block: 20px; }
-    .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; }
-    .trust-item .stars { color: var(--teal-on-dark); letter-spacing: 1px; font-size: 14px; }
+    .trustbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; padding-block: 24px; }
+    .trust-item { display: flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.4; }
+    .trust-item .stars { color: var(--teal-on-dark); letter-spacing: 1px; font-size: 15px; }
     .trust-item b { color: #fff; font-weight: 600; }
-    .trust-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.15); }
-    @media (max-width: 760px) { .trust-sep { display: none; } }
+    .trust-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.15); }
+    @media (max-width: 760px) { .trust-sep { display: none; } .trust-item { font-size: 13px; } }
 
     /* ─── hero ───────────────────────────────────────────────────── */
     .hero { background: linear-gradient(180deg, #fff 0%, var(--alabaster) 100%); padding-block: clamp(48px, 7vw, 88px); }
@@ -237,9 +240,10 @@
 
     /* ─── gallery filter ─────────────────────────────────────────── */
     .filter-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
-    .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 13.5px; font-weight: 500; transition: all .15s; }
-    .filter-btn:hover { border-color: var(--gold); color: var(--navy); }
-    .filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--muted); font-size: 13.5px; font-weight: 500; transition: all .18s; }
+    .filter-btn:hover { border-color: var(--navy); color: var(--navy); background: var(--teal-tint); }
+    .filter-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px -4px rgba(0,126,116,0.4); }
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
     @media (max-width: 760px) { .gallery-grid { grid-template-columns: 1fr; } }
     .gallery-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); transition: opacity .35s, transform .35s; }
@@ -254,16 +258,16 @@
     /* ─── treatment cards (services) ─────────────────────────────── */
     .treat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
     @media (max-width: 900px) { .treat-grid { grid-template-columns: 1fr; } }
-    .treat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+     .treat-card { background: var(--navy) !important; color: #eafaf8 !important; border: none; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
     .treat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
     .treat-card .treat-img { width: 100%; aspect-ratio: 16/11; object-fit: cover; }
     .treat-card .treat-noimg { aspect-ratio: 16/11; background: linear-gradient(135deg, var(--navy), var(--navy-soft)); display: grid; place-items: center; }
-    .treat-card .treat-noimg svg { width: 46px; height: 46px; color: var(--gold); }
+    .treat-card .treat-noimg svg { width: 46px; height: 46px; color: var(--teal-on-dark); }
     .treat-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
-    .treat-body h3 { font-size: 19px; margin-bottom: 12px; }
-    .treat-body p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; flex: 1; }
-    .treat-link { color: var(--navy); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
-    .treat-link::after { content: '→'; color: var(--gold); transition: transform .15s; }
+    .treat-body h3 { font-size: 19px; margin-bottom: 12px; color: #fff; }
+    .treat-body p { color: #c4cfdc; font-size: 14.5px; margin: 0 0 18px; flex: 1; }
+    .treat-link { color: var(--teal-on-dark); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+    .treat-link::after { content: '→'; color: var(--teal-on-dark); transition: transform .15s; }
     .treat-card:hover .treat-link::after { transform: translateX(3px); }
 
     /* ─── checklist (is this for me / not for you) ───────────────── */
@@ -299,7 +303,9 @@
     /* ─── FAQ accordion ──────────────────────────────────────────── */
     .faq-list { border-top: 1px solid var(--border); }
     .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 24px 44px 24px 0; font-size: 18px; font-weight: 600; color: var(--navy); position: relative; font-family: var(--font-body); }
+    .faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 24px 44px 24px 0; font-size: 18px; font-weight: 600; color: var(--navy); position: relative; font-family: var(--font-body); cursor: pointer; transition: color .15s; }
+    .faq-q:hover { color: var(--teal); }
+    .faq-q:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
     .faq-q::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 400; color: var(--gold); transition: transform .25s; }
     .faq-item.open .faq-q::after { transform: translateY(-50%) rotate(45deg); }
     .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
@@ -333,9 +339,11 @@
     .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 28px; font-size: 12.5px; color: #7e8da0; }
 
     /* ─── sticky mobile CTA bar ──────────────────────────────────── */
-    .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--navy); border-top: 1px solid rgba(143,227,218,0.4); display: none; gap: 10px; padding: 12px 16px; box-shadow: 0 -8px 24px -12px rgba(0,0,0,0.5); }
+    .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--navy); border-top: 2px solid rgba(143,227,218,0.5); display: none; gap: 10px; padding: 12px 16px; box-shadow: 0 -8px 28px -8px rgba(0,0,0,0.6); }
     .sticky-cta .btn { flex: 1; }
-    .sticky-cta .sticky-phone { flex: none; width: 52px; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,0.3); border-radius: var(--radius); color: #fff; }
+    .sticky-cta .sticky-phone { flex: none; width: 52px; display: grid; place-items: center; border: 1.5px solid rgba(143,227,218,0.5); border-radius: var(--radius); color: #fff; transition: all .15s; }
+    .sticky-cta .sticky-phone:hover { background: rgba(143,227,218,0.1); border-color: var(--teal-on-dark); }
+    .sticky-cta .sticky-phone:focus-visible { outline: 2px solid var(--teal-on-dark); outline-offset: 2px; }
     @media (max-width: 760px) { .sticky-cta { display: flex; } body { padding-bottom: 76px; } }
 
     /* ─── fade-in motion (subtle only) ───────────────────────────── */
@@ -711,22 +719,22 @@
         <h2>Advanced Treatments, Expertly Delivered</h2>
       </div>
       <div class="treat-grid">
-        <article class="treat-card reveal">
-          <img class="treat-img" src="mpsf0dg0-service-01.png" alt="Close-up of a patient receiving a targeted cosmetic injection with anatomical precision" />
-          <div class="treat-body">
-            <h3>Facial Rejuvenation &amp; Injectables</h3>
-            <p>Botox, Dysport, and dermal fillers administered with anatomical precision by board-certified physicians. Natural-looking volume restoration, wrinkle reduction, and expression preservation — no frozen looks, no guesswork.</p>
-            <a href="#consult" class="treat-link">Learn About Facial Injectables</a>
-          </div>
-        </article>
-        <article class="treat-card reveal">
-          <img class="treat-img" src="mpsf0dhi-service-02.png" alt="Patient wearing protective goggles during an advanced, sterile laser therapy session" />
-          <div class="treat-body">
-            <h3>Laser Resurfacing</h3>
-            <p>Advanced laser treatments that resurface, renew, and restore — addressing wrinkles, sun damage, texture irregularities, acne scars, and overall skin quality. From no-downtime options to comprehensive resurfacing.</p>
-            <a href="#consult" class="treat-link">Explore Laser Resurfacing Options</a>
-          </div>
-        </article>
+          <article class="treat-card reveal">
+            <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2c2 0 4 2 4 4s-2 4-4 4-4-2-4-4 2-4 4-4M8 10c-2 2-3 5-3 8 0 4 2 6 7 6s7-2 7-6c0-3-1-6-3-8"/></svg></div>
+            <div class="treat-body">
+              <h3>Facial Rejuvenation &amp; Injectables</h3>
+             <p>Botox, Dysport, and dermal fillers administered with anatomical precision by board-certified physicians. Natural-looking volume restoration, wrinkle reduction, and expression preservation — no frozen looks, no guesswork.</p>
+             <a href="#consult" class="treat-link">Learn About Facial Injectables</a>
+           </div>
+         </article>
+          <article class="treat-card reveal">
+            <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20M6 6l12 12M18 6l-12 12"/></svg></div>
+            <div class="treat-body">
+              <h3>Laser Resurfacing</h3>
+             <p>Advanced laser treatments that resurface, renew, and restore — addressing wrinkles, sun damage, texture irregularities, acne scars, and overall skin quality. From no-downtime options to comprehensive resurfacing.</p>
+             <a href="#consult" class="treat-link">Explore Laser Resurfacing Options</a>
+           </div>
+         </article>
         <article class="treat-card reveal">
           <div class="treat-noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div>
           <div class="treat-body">
